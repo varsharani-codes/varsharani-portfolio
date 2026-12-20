@@ -15,27 +15,29 @@ function MarqueeSequence({ isClone = false }) {
           key={`${isClone ? 'clone-' : ''}${group.id}`}
           className="marquee-category-cluster"
         >
-          <span className="marquee-cat-label">
-            <span className="marquee-cat-num">
-              {String(groupIndex + 1).padStart(2, '0')}
+          <div className="marquee-category-content">
+            <span className="marquee-cat-label">
+              <span className="marquee-cat-num">
+                {String(groupIndex + 1).padStart(2, '0')}
+              </span>
+              <span>{group.title}</span>
             </span>
-            <span>{group.title}</span>
-          </span>
 
-          <ul
-            className="marquee-skill-row"
-            aria-label={isClone ? undefined : `${group.title} skills`}
-          >
-            {group.items.map((item) => (
-              <li
-                key={`${isClone ? 'clone-' : ''}${item.name}`}
-                className="marquee-card"
-              >
-                <TechIcon name={item.name} size={18} colored />
-                <span className="marquee-card-label">{item.name}</span>
-              </li>
-            ))}
-          </ul>
+            <ul
+              className="marquee-skill-row"
+              aria-label={isClone ? undefined : `${group.title} skills`}
+            >
+              {group.items.map((item) => (
+                <li
+                  key={`${isClone ? 'clone-' : ''}${item.name}`}
+                  className="marquee-card"
+                >
+                  <TechIcon name={item.name} size={18} colored />
+                  <span className="marquee-card-label">{item.name}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <span className="marquee-cat-divider" aria-hidden="true" />
         </div>
