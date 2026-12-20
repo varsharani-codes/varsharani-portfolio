@@ -1,0 +1,412 @@
+/* Clean, solid-forward sticky navigation with subtle reading progress bar */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  background-color: var(--bg-header);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+.scroll-progress-bar {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 2px;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-lavender));
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes page-progress-fill {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .scroll-progress-bar {
+      animation: page-progress-fill linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+}
+
+/* Minimal Brand Wordmark */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-accent-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-lavender), var(--accent-purple));
+  box-shadow: 0 0 10px rgba(170, 107, 228, 0.55);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+/* Desktop inline navigation */
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: 1rem;
+}
+
+.desktop-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  scroll-target-group: auto;
+}
+
+.desktop-nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.48rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.desktop-nav-links a:hover {
+  color: var(--accent-link-hover);
+  background-color: var(--accent-soft);
+}
+
+/* Use :is() so unsupported :target-current never invalidates the whole rule */
+.desktop-nav-links a:is(:target-current, .target-current, [aria-current='true']) {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Non-color active indicator bar (WCAG 1.4.1) */
+.desktop-nav-links a:is(:target-current, .target-current, [aria-current='true'])::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.65rem;
+  inset-block-end: 0.1rem;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-blue);
+}
+
+/* Mobile menu trigger button */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.menu-toggle:hover {
+  border-color: var(--accent-blue);
+  background-color: var(--bg-surface-hover);
+}
+
+@media (min-width: 1180px) {
+  .desktop-nav {
+    display: flex;
+  }
+  .menu-toggle {
+    display: none;
+  }
+}
+
+.drawer-current-badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+.drawer-college-caption {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.resume-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.38rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border-strong);
+  background-color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Resume status banner right below navbar */
+.header-status-wrap {
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+}
+
+.header-status-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.header-status-msg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-status-msg--ready {
+  color: var(--status-success-text);
+}
+
+.header-status-dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.header-status-dismiss:hover {
+  color: var(--text-primary);
+  border-color: var(--accent-blue);
+}
+
+/* ============================================================
+ * MOBILE NAVIGATION DRAWER (native modal <dialog>)
+ * ============================================================ */
+.nav-drawer {
+  --drawer-width: min(20rem, 84dvw);
+  --drawer-backdrop: 0;
+
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+  color: var(--text-primary);
+}
+
+.nav-drawer::backdrop {
+  background-color: var(--bg-overlay);
+  opacity: var(--drawer-backdrop);
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+
+.nav-drawer.is-open::backdrop {
+  opacity: 1;
+}
+
+.nav-drawer-scroller {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100% var(--drawer-width);
+  overflow-x: scroll;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.nav-drawer-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-drawer-scroller {
+    scroll-behavior: smooth;
+  }
+}
+
+.nav-drawer-spacer {
+  scroll-snap-align: start;
+}
+
+.nav-drawer-sheet {
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  padding: 1.25rem 1.25rem 2rem;
+  background-color: var(--bg-secondary);
+  border-inline-start: 1px solid var(--border-subtle);
+  overflow-y: auto;
+  scroll-snap-align: end;
+  scrollbar-width: none;
+}
+
+.nav-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 1.25rem;
+  margin-block-end: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-drawer-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+.nav-drawer-close:hover {
+  border-color: var(--accent-blue);
+}
+
+.nav-drawer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nav-drawer-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
+}
+
+.nav-drawer-links a:hover,
+.nav-drawer-links a[aria-current='true'] {
+  background-color: var(--accent-soft);
+  border-color: var(--border-accent-soft);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.nav-drawer-footer {
+  margin-block-start: auto;
+  padding-block-start: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@supports (animation-timeline: scroll()) {
+  .nav-drawer {
+    timeline-scope: --nav-drawer-fade;
+    animation: nav-drawer-backdrop-fade linear both;
+    animation-timeline: --nav-drawer-fade;
+  }
+  .nav-drawer-scroller {
+    scroll-timeline: --nav-drawer-fade x;
+  }
+  @property --drawer-backdrop {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
+  }
+  @keyframes nav-drawer-backdrop-fade {
+    0% {
+      --drawer-backdrop: 0;
+    }
+    100% {
+      --drawer-backdrop: 1;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .desktop-nav-links a:is(:target-current, .target-current, [aria-current='true'])::after {
+    background-color: Highlight;
+  }
+  .nav-drawer-sheet {
+    border-inline-start: 2px solid CanvasText;
+  }
+}

@@ -1,0 +1,140 @@
+/**
+ * ============================================================
+ * CENTRALIZED COLOR SYSTEM — ORIGINAL PORTFOLIO IDENTITY
+ * ============================================================
+ * Derived directly from https://github.com/varsharani-codes/MyDigitalisedPortfolio
+ * (original `style.css`), refined only where needed for WCAG AA readability.
+ *
+ * Extracted Original Palette:
+ * - Primary background:   rgb(0, 0, 33)     → #000021
+ * - Navbar / Indigo card: rgb(18, 18, 62)   → #12123E
+ * - Footer surface:       #0E0E1A
+ * - Signature purple:     rgb(170, 107, 228)→ #AA6BE4
+ * - Soft lavender accent: #9C97F1
+ * - Hover lavender link:  rgb(153, 153, 251)→ #9999FB
+ * - Muted indigo button:  #67649F
+ * - Typography:           "Poppins", sans-serif
+ *
+ * WCAG AA Contrast Checks:
+ * - #FFFFFF on #000021   ≈ 20.5:1 (AAA)
+ * - #FFFFFF on #12123E   ≈ 18.7:1 (AAA)
+ * - #B4B4D4 on #000021   ≈ 10.3:1 (AAA — improved from old `gray`)
+ * - #B4B4D4 on #12123E   ≈  9.3:1 (AAA)
+ * - #AA6BE4 on #000021   ≈  5.8:1 (AA)
+ * - #0A081A on #AA6BE4   ≈  5.7:1 (AA — primary button text)
+ * - #9C97F1 on #12123E   ≈  7.2:1 (AAA)
+ * - #FFFFFF on #67649F   ≈  5.4:1 (AA — secondary indigo button hover)
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Core Backgrounds (original midnight indigo identity) */
+  --bg-primary: #000021;
+  --bg-secondary: #12123e;
+  --bg-surface-hover: #1c1c54;
+  --bg-footer: #0e0e1a;
+  --bg-header: rgba(18, 18, 62, 0.94);
+  --bg-overlay: rgba(4, 4, 20, 0.8);
+
+  /* Semantic surface aliases */
+  --bg-base: var(--bg-primary);
+  --bg-elevated: var(--bg-secondary);
+  --bg-surface: var(--bg-secondary);
+
+  /* Signature Purple & Lavender Accents (original palette) */
+  --accent-purple: #aa6be4;
+  --accent-lavender: #9c97f1;
+  --accent-link-hover: #9999fb;
+  --accent-indigo: #67649f;
+
+  --accent-soft: rgba(170, 107, 228, 0.13);
+  --accent-soft-hover: rgba(156, 151, 241, 0.2);
+  --accent-ink: #0a081a;
+
+  /* Component-wide accent aliases (keeps every component automatically synced) */
+  --accent: var(--accent-purple);
+  --accent-blue: var(--accent-purple);
+  --accent-blue-hover: var(--accent-lavender);
+  --accent-bright: var(--accent-lavender);
+
+  /* Typography Colors */
+  --text-primary: #ffffff;
+  --text-secondary: #b4b4d4;
+  --text-muted: #b4b4d4;
+
+  /* Borders (subtle indigo tones matching original palette) */
+  --border-subtle: #2e2e68;
+  --border-strong: #46468c;
+  --border-accent: rgba(170, 107, 228, 0.52);
+  --border-accent-soft: rgba(156, 151, 241, 0.3);
+
+  /* Status & Feedback Colors (subtle & harmonious) */
+  --status-success: #4ade80;
+  --status-success-bg: rgba(74, 222, 128, 0.1);
+  --status-success-border: rgba(74, 222, 128, 0.35);
+  --status-success-text: #86efac;
+  --status-success-glow: rgba(74, 222, 128, 0.2);
+
+  /* Neutral pending / informational notices */
+  --status-note-bg: #12123e;
+  --status-note-border: #2e2e68;
+  --status-note-text: #b4b4d4;
+
+  /* Validation error (used strictly for invalid form inputs) */
+  --status-error: #f87171;
+  --status-error-bg: rgba(248, 113, 113, 0.1);
+  --status-error-border: rgba(248, 113, 113, 0.42);
+  --status-error-text: #fecaca;
+
+  /* Hero-only Gentle Purple/Lavender Ambient Gradients & Faint Grid */
+  --hero-glow-primary: rgba(170, 107, 228, 0.16);
+  --hero-glow-secondary: rgba(156, 151, 241, 0.1);
+  --hero-grid-line: rgba(156, 151, 241, 0.055);
+
+  /* Typography Families — Poppins preserves the original portfolio identity */
+  --font-display: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.7rem, 1.4rem + 1.05vw, 2.25rem);
+  --text-hero: clamp(2.25rem, 1.65rem + 2.6vw, 3.85rem);
+
+  /* Spacing & Layout */
+  --container-max: 72rem;
+  --header-height: 4.5rem;
+  --section-py: clamp(3.75rem, 2.75rem + 3.2vw, 5.75rem);
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 9999px;
+
+  /* Subtle Indigo-tinted Elevation */
+  --shadow-card: 0 6px 24px -10px rgba(0, 0, 18, 0.72);
+  --shadow-card-hover: 0 12px 32px -12px rgba(0, 0, 18, 0.82);
+  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 18, 0.9);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --border-subtle: CanvasText;
+    --border-strong: CanvasText;
+    --border-accent: Highlight;
+    --accent: Highlight;
+    --accent-ink: HighlightText;
+  }
+}

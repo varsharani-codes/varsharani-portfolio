@@ -1,0 +1,443 @@
+/* ============================================================
+ * ACADEMIC JOURNEY — PREMIUM ANIMATED GLASS SEMESTER CARDS
+ * Desktop: 3 balanced cards | Tablet: 2 cols | Mobile: 1 col.
+ * Midnight-indigo glassmorphism, soft purple/lavender ambient
+ * glow, subtle animated border edge, smooth expand/collapse.
+ * ============================================================ */
+
+.coursework-section {
+  position: relative;
+  overflow-x: clip;
+}
+
+.coursework-ambient {
+  position: absolute;
+  inset-block-start: 20%;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  width: min(90vw, 56rem);
+  height: 20rem;
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    rgba(170, 107, 228, 0.13) 0%,
+    rgba(156, 151, 241, 0.06) 50%,
+    transparent 76%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+/* Responsive Grid: 1 col mobile | 2 col tablet | 3 col desktop */
+.semester-cards-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (min-width: 680px) {
+  .semester-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .semester-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+/* Animated Border Glow Keyframe */
+@keyframes border-sheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Dark Glass Card Shell */
+.sem-glass-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(156, 151, 241, 0.34),
+    rgba(170, 107, 228, 0.16) 45%,
+    rgba(153, 153, 251, 0.36)
+  );
+  background-size: 200% 200%;
+  box-shadow:
+    0 18px 42px -24px rgba(0, 0, 0, 0.88),
+    0 0 24px -18px rgba(170, 107, 228, 0.35);
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sem-glass-card {
+    animation: border-sheen 9s ease-in-out infinite;
+  }
+  .sem-glass-card:hover {
+    transform: translateY(-4px) scale(1.014);
+  }
+}
+
+.sem-glass-card:hover,
+.sem-glass-card.is-open {
+  background: linear-gradient(
+    135deg,
+    rgba(170, 107, 228, 0.65),
+    rgba(156, 151, 241, 0.32) 50%,
+    rgba(153, 153, 251, 0.62)
+  );
+  box-shadow:
+    0 24px 52px -24px rgba(0, 0, 0, 0.92),
+    0 0 34px -14px rgba(170, 107, 228, 0.45);
+}
+
+.sem-card-glow-edge {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 18%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(153, 153, 251, 0.85),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sem-card-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding: 1.35rem 1.35rem 1.25rem;
+  border-radius: 15px;
+  background: linear-gradient(
+    165deg,
+    rgba(20, 20, 68, 0.82) 0%,
+    rgba(10, 10, 32, 0.9) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Top Row: Prominent Number + Status Badge */
+.sem-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sem-card-num {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 1.85rem + 1vw, 2.75rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    var(--accent-lavender) 52%,
+    var(--accent-purple) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sem-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sem-status-badge--done {
+  border: 1px solid var(--status-success-border);
+  background-color: var(--status-success-bg);
+  color: var(--status-success-text);
+}
+
+.sem-status-badge--ongoing {
+  border: 1px solid rgba(170, 107, 228, 0.45);
+  background-color: rgba(170, 107, 228, 0.14);
+  color: var(--accent-lavender);
+}
+
+.sem-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-purple);
+  box-shadow: 0 0 8px rgba(170, 107, 228, 0.75);
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sem-live-dot {
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+}
+
+/* Title & Term Date */
+.sem-card-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.sem-card-title {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.sem-card-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+
+/* Highlighted SGPA / Ongoing Focus Box */
+.sem-card-highlight {
+  display: flex;
+  align-items: center;
+}
+
+.sem-sgpa-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(170, 107, 228, 0.34);
+  background: linear-gradient(
+    90deg,
+    rgba(170, 107, 228, 0.14) 0%,
+    rgba(156, 151, 241, 0.08) 100%
+  );
+  color: var(--accent-lavender);
+}
+
+.sem-sgpa-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.sem-sgpa-value {
+  margin-inline-start: auto;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.sem-ongoing-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  border: 1px dashed rgba(156, 151, 241, 0.38);
+  background-color: rgba(18, 18, 62, 0.45);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent-lavender);
+}
+
+/* Expand / Collapse Subjects Button */
+.sem-expand-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.8rem;
+  border-radius: 9px;
+  border: 1px solid rgba(156, 151, 241, 0.24);
+  background-color: rgba(0, 0, 33, 0.42);
+  color: var(--accent-lavender);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.sem-expand-btn:hover,
+.sem-expand-btn:focus-visible {
+  border-color: var(--accent-purple);
+  background-color: rgba(170, 107, 228, 0.14);
+  color: #ffffff;
+}
+
+.sem-expand-chevron {
+  transition: transform 280ms var(--ease-out);
+}
+
+.sem-expand-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* Smooth Grid Collapse */
+.sem-subjects-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease,
+    visibility 340ms;
+}
+
+.sem-subjects-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.sem-subjects-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.sem-subjects-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.35rem 0 0;
+  border-top: 1px solid rgba(156, 151, 241, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.sem-subject-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid rgba(103, 100, 159, 0.16);
+}
+
+.sem-subject-row:last-child {
+  border-bottom: 0;
+  padding-block-end: 0.15rem;
+}
+
+.sem-subject-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sem-subject-idx {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: rgba(156, 151, 241, 0.65);
+  width: 1.2rem;
+  flex-shrink: 0;
+}
+
+.sem-subject-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.sem-subject-note {
+  padding-inline-start: 1.7rem;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.sem-practical-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding-inline-start: 1.7rem;
+  margin-block-start: 0.18rem;
+}
+
+.sem-practical-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  padding: 0.14rem 0.42rem;
+  border-radius: 5px;
+  border: 1px solid rgba(156, 151, 241, 0.24);
+  background-color: rgba(18, 18, 62, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sem-glass-card,
+  .sem-live-dot {
+    animation: none;
+  }
+  .sem-glass-card,
+  .sem-subjects-collapse,
+  .sem-expand-chevron,
+  .sem-expand-btn {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .sem-glass-card {
+    background: CanvasText;
+    box-shadow: none;
+  }
+  .sem-card-inner {
+    background: Canvas;
+  }
+}
