@@ -182,7 +182,7 @@ export default function Projects() {
           <div className="section-header" style={{ marginBlockEnd: 0 }}>
             <span className="section-eyebrow">Projects</span>
             <h2 id="projects-heading" className="section-title">
-              Selected Projects
+              Project Showcase
             </h2>
             <p className="section-subtitle">
               Drag, swipe, or use the arrows to explore five verified
