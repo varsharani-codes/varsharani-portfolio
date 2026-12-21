@@ -18,6 +18,7 @@ const PROJECT_ACCENTS = {
   'crewforge-ai': '#AA6BE4',
   'nisarg-connect': '#69C9A5',
   'vasundhara-ai': '#9999FB',
+  'clash-of-bytes': '#C084FC',
 };
 
 const MAX_CARD_TECH = 5;
@@ -185,7 +186,7 @@ export default function Projects() {
               Project Showcase
             </h2>
             <p className="section-subtitle">
-              Drag, swipe, or use the arrows to explore five verified
+              Drag, swipe, or use the arrows to explore six verified
               applications in focus.
             </p>
           </div>
@@ -263,7 +264,7 @@ export default function Projects() {
                               : 'cf-card-scope--team'
                           }`}
                         >
-                          {isSolo ? 'Individual' : 'Team'}
+                          {project.scopeBadge || (isSolo ? 'Individual' : 'Team')}
                         </span>
                       )}
                     </div>
@@ -276,6 +277,15 @@ export default function Projects() {
                       className="cf-card-tech"
                       aria-label={`${project.title} technologies`}
                     >
+                      {project.subjectTags?.map((subj) => (
+                        <li
+                          key={subj}
+                          className="cf-tech-chip cf-tech-chip--subject"
+                          title={subj}
+                        >
+                          <span>{subj}</span>
+                        </li>
+                      ))}
                       {visibleTech.map((tech) => (
                         <li key={tech} className="cf-tech-chip" title={tech}>
                           <TechIcon name={tech} size={10} colored />
@@ -414,10 +424,48 @@ export default function Projects() {
 
               <p className="modal-overview">{activeProject.fullDescription}</p>
 
+              {activeProject.subjectIntegration?.length > 0 && (
+                <div className="modal-detail-block modal-integration-block">
+                  <span className="modal-detail-label">
+                    Four-Subject Integration
+                  </span>
+                  <div className="modal-subjects-grid">
+                    {activeProject.subjectIntegration.map((entry) => (
+                      <section
+                        key={entry.code}
+                        className="modal-subject-card"
+                        aria-label={`${entry.subject} concepts`}
+                      >
+                        <div className="modal-subject-head">
+                          <span className="modal-subject-code">
+                            {entry.code}
+                          </span>
+                          <h4 className="modal-subject-title">
+                            {entry.subject}
+                          </h4>
+                        </div>
+                        <ul className="project-highlights-list">
+                          {entry.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {activeProject.problem && (
                 <div className="modal-detail-block">
                   <span className="modal-detail-label">Problem Addressed</span>
                   <p className="modal-detail-text">{activeProject.problem}</p>
+                </div>
+              )}
+
+              {activeProject.workflow && (
+                <div className="modal-detail-block">
+                  <span className="modal-detail-label">How It Works</span>
+                  <p className="modal-detail-text">{activeProject.workflow}</p>
                 </div>
               )}
 
@@ -435,6 +483,17 @@ export default function Projects() {
               )}
 
               <ContributionBlock project={activeProject} />
+
+              {activeProject.limitations && (
+                <div className="modal-detail-block">
+                  <span className="modal-detail-label">
+                    Scope &amp; Known Limitations
+                  </span>
+                  <p className="modal-detail-text">
+                    {activeProject.limitations}
+                  </p>
+                </div>
+              )}
 
               <div className="modal-detail-block">
                 <span className="modal-detail-label">

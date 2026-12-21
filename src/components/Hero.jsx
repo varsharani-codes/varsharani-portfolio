@@ -1,62 +1,193 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowDown, ArrowRight, FileText } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowRight,
+  Building2,
+  FileText,
+  GraduationCap,
+  MapPin,
+} from 'lucide-react';
+import { SiGithub, SiLeetcode } from 'react-icons/si';
+import { FaLinkedin } from 'react-icons/fa6';
+import { MdEmail } from 'react-icons/md';
 import { PROFILE } from '../data/portfolioData';
-import SocialLinks from './SocialLinks';
 import './Hero.css';
-
-const TAGLINES = [
-  'Software Engineering Undergraduate',
-  'Java · Python · Web Development',
-  'B.Tech · MIT Academy of Engineering',
-  'Hackathon Participant & Builder',
-];
-
-const FLOATING_SYMBOLS = [
-  { text: '{ }', className: 'float-sym float-sym--1', duration: 11, y: 12 },
-  { text: '</>', className: 'float-sym float-sym--2', duration: 13, y: -14 },
-  { text: '01', className: 'float-sym float-sym--4', duration: 14, y: -11 },
-];
 
 const EASE = [0.22, 1, 0.36, 1];
 
+const ROLES = [
+  'Software Engineering Student',
+  'Developer',
+  'Problem Solver',
+  'Tech Enthusiast',
+];
+
+const LONGEST_ROLE = ROLES.reduce(
+  (longest, role) => (role.length > longest.length ? role : longest),
+  ''
+);
+
+function HeroOrbitalVisual() {
+  return (
+    <div className="hero-visual">
+      <div className="hero-orbital-stage">
+        {/* Ambient radial core halo */}
+        <div className="hero-orbital-glow" aria-hidden="true" />
+
+        {/* Futuristic geometric SVG orbital system */}
+        <svg
+          className="hero-orbital-svg"
+          viewBox="0 0 420 420"
+          fill="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="heroRingGrad" x1="0" y1="0" x2="420" y2="420" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#AA6BE4" stopOpacity="0.65" />
+              <stop offset="50%" stopColor="#9C97F1" stopOpacity="0.22" />
+              <stop offset="100%" stopColor="#9999FB" stopOpacity="0.58" />
+            </linearGradient>
+            <linearGradient id="heroArcGrad" x1="60" y1="40" x2="360" y2="380" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#C8C6FF" stopOpacity="0.85" />
+              <stop offset="55%" stopColor="#AA6BE4" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="#AA6BE4" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+
+          {/* Subtle architectural crosshair axes */}
+          <line x1="210" y1="8" x2="210" y2="412" stroke="rgba(156, 151, 241, 0.14)" strokeWidth="1" />
+          <line x1="8" y1="210" x2="412" y2="210" stroke="rgba(156, 151, 241, 0.14)" strokeWidth="1" />
+
+          {/* Cardinal precision ticks */}
+          <line x1="210" y1="18" x2="210" y2="28" stroke="#9C97F1" strokeWidth="1.5" strokeOpacity="0.65" />
+          <line x1="210" y1="392" x2="210" y2="402" stroke="#9C97F1" strokeWidth="1.5" strokeOpacity="0.65" />
+          <line x1="18" y1="210" x2="28" y2="210" stroke="#9C97F1" strokeWidth="1.5" strokeOpacity="0.65" />
+          <line x1="392" y1="210" x2="402" y2="210" stroke="#9C97F1" strokeWidth="1.5" strokeOpacity="0.65" />
+
+          {/* Outer hairline ring */}
+          <circle
+            cx="210"
+            cy="210"
+            r="202"
+            stroke="url(#heroRingGrad)"
+            strokeWidth="1"
+            strokeOpacity="0.65"
+          />
+
+          {/* Slow-rotating dashed orbital ring + glowing nodes */}
+          <g className="orbital-spin-slow">
+            <circle
+              cx="210"
+              cy="210"
+              r="184"
+              stroke="#9C97F1"
+              strokeWidth="1"
+              strokeOpacity="0.4"
+              strokeDasharray="6 10"
+            />
+            <circle cx="210" cy="26" r="4.5" fill="#AA6BE4" />
+            <circle cx="210" cy="26" r="9" fill="#AA6BE4" fillOpacity="0.24" />
+            <circle cx="369" cy="302" r="3.2" fill="#9999FB" />
+          </g>
+
+          {/* Counter-rotating highlight arc */}
+          <g className="orbital-spin-reverse">
+            <circle
+              cx="210"
+              cy="210"
+              r="166"
+              stroke="url(#heroArcGrad)"
+              strokeWidth="1.8"
+              strokeDasharray="210 835"
+              strokeLinecap="round"
+            />
+            <circle cx="48" cy="176" r="3.2" fill="#C8C6FF" fillOpacity="0.9" />
+          </g>
+
+          {/* Inner technical ring */}
+          <circle
+            cx="210"
+            cy="210"
+            r="152"
+            stroke="rgba(170, 107, 228, 0.28)"
+            strokeWidth="1"
+          />
+
+          {/* Decorative diagonal corner brackets */}
+          <path d="M 38 54 L 38 38 L 54 38" stroke="#AA6BE4" strokeWidth="1.4" strokeOpacity="0.55" />
+          <path d="M 366 38 L 382 38 L 382 54" stroke="#9C97F1" strokeWidth="1.4" strokeOpacity="0.45" />
+          <path d="M 38 366 L 38 382 L 54 382" stroke="#9C97F1" strokeWidth="1.4" strokeOpacity="0.45" />
+          <path d="M 366 382 L 382 382 L 382 366" stroke="#AA6BE4" strokeWidth="1.4" strokeOpacity="0.55" />
+        </svg>
+
+        {/* Portrait frame with subtle animated border light sweep */}
+        <div className="hero-portrait-frame">
+          <div className="hero-portrait-aperture">
+            {PROFILE.photoUrl ? (
+              <img
+                src={PROFILE.photoUrl}
+                alt={`Portrait of ${PROFILE.name}`}
+                className="hero-portrait-photo"
+              />
+            ) : (
+              <div className="hero-portrait-fallback" aria-hidden="true">
+                <span>{PROFILE.name.charAt(0)}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /**
- * Personalized Editorial Opening Spread Hero.
- * Uses only genuine personal details—no generic slogans or fake file labels.
+ * Redesigned Editorial Hero Section:
+ * - Bold asymmetric typography with animated midnight-indigo & lavender lighting
+ * - Right-side orbital geometric SVG visual framing the portrait
+ * - Direct GitHub, LinkedIn, LeetCode & Email links
+ * - Subtle scroll-down indicator to #about
  */
 export default function Hero() {
   const heroRef = useRef(null);
   const rafRef = useRef(null);
   const prefersReduced = useReducedMotion();
 
-  const [phraseIndex, setPhraseIndex] = useState(0);
-  const [typed, setTyped] = useState(TAGLINES[0]);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [charCount, setCharCount] = useState(ROLES[0].length);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const currentRole = ROLES[roleIndex];
+  const typedText = prefersReduced ? ROLES[0] : currentRole.slice(0, charCount);
+  const isCursorPaused =
+    (!isDeleting && charCount === currentRole.length) ||
+    (isDeleting && charCount === 0);
 
   useEffect(() => {
     if (prefersReduced) {
-      setTyped(TAGLINES[0]);
+      setRoleIndex(0);
+      setCharCount(ROLES[0].length);
+      setIsDeleting(false);
       return;
     }
 
-    const current = TAGLINES[phraseIndex];
     let timeout;
-
-    if (!isDeleting && typed === current) {
-      timeout = setTimeout(() => setIsDeleting(true), 2200);
-    } else if (isDeleting && typed === '') {
-      setIsDeleting(false);
-      setPhraseIndex((prev) => (prev + 1) % TAGLINES.length);
+    if (!isDeleting && charCount === currentRole.length) {
+      timeout = setTimeout(() => setIsDeleting(true), 1900);
+    } else if (isDeleting && charCount === 0) {
+      timeout = setTimeout(() => {
+        setIsDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      }, 320);
+    } else if (isDeleting) {
+      timeout = setTimeout(() => setCharCount((prev) => prev - 1), 38);
     } else {
-      const nextLength = isDeleting ? typed.length - 1 : typed.length + 1;
-      timeout = setTimeout(
-        () => setTyped(current.slice(0, nextLength)),
-        isDeleting ? 36 : 64
-      );
+      timeout = setTimeout(() => setCharCount((prev) => prev + 1), 68);
     }
 
     return () => clearTimeout(timeout);
-  }, [typed, isDeleting, phraseIndex, prefersReduced]);
+  }, [charCount, currentRole.length, isDeleting, prefersReduced]);
 
   const handlePointerMove = (event) => {
     if (prefersReduced || event.pointerType === 'touch' || !heroRef.current) return;
@@ -86,193 +217,221 @@ export default function Hero() {
       aria-label="Introduction"
       onPointerMove={handlePointerMove}
     >
+      {/* Layered animated ambient lighting & subtle grid */}
+      <div className="hero-aurora" aria-hidden="true" />
+      <div className="hero-grid" aria-hidden="true" />
       <div className="hero-spotlight" aria-hidden="true" />
 
-      <div className="hero-symbols" aria-hidden="true">
-        {FLOATING_SYMBOLS.map((sym) => (
-          <motion.span
-            key={sym.text}
-            className={sym.className}
-            animate={
-              prefersReduced
-                ? undefined
-                : { y: [0, sym.y, 0], opacity: [0.13, 0.22, 0.13] }
-            }
-            transition={{
-              duration: sym.duration,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
-            {sym.text}
-          </motion.span>
-        ))}
-      </div>
-
-      <div className="container">
-        {/* Top Personal Identity Bar */}
-        <motion.div
-          className="hero-meta-bar"
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: EASE }}
-        >
-          <span className="hero-meta-left">
-            <span className="hero-meta-id">{PROFILE.name}</span>
-            <span className="hero-meta-sep" aria-hidden="true">·</span>
-            <span>B.Tech · Software Engineering</span>
-          </span>
-
-          {PROFILE.showStatusBadge && (
-            <span className="hero-status-inline">
-              <span>{PROFILE.statusLabel}</span>
-            </span>
-          )}
-        </motion.div>
-
-        {/* Asymmetric Two-Column Opening Spread */}
+      <div className="container hero-container">
+        {/* Main Asymmetric Editorial Spread */}
         <div className="hero-spread">
-          <div className="hero-statement">
+          <div className="hero-copy">
             <motion.p
-              className="hero-typing-row"
-              initial={{ opacity: 0, y: 12 }}
+              className="hero-greeting"
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.06, ease: EASE }}
-              aria-live="off"
+              transition={{ duration: 0.48, delay: 0.05, ease: EASE }}
             >
-              <span className="hero-typing-value">{typed}</span>
-              {!prefersReduced && (
-                <span className="hero-typing-cursor" aria-hidden="true" />
-              )}
+              <span className="hero-greeting-bar" aria-hidden="true" />
+              <span>HELLO, I&apos;M</span>
+            </motion.p>
+
+            <motion.p
+              className="hero-name"
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
+            >
+              Varsharani Patil.
             </motion.p>
 
             <motion.h1
-              className="hero-title"
-              initial={{ opacity: 0, y: 16 }}
+              className="hero-headline"
+              initial={prefersReduced ? false : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.56, delay: 0.12, ease: EASE }}
+              transition={{ duration: 0.58, delay: 0.16, ease: EASE }}
             >
-              Hi, I&apos;m{' '}
-              <span className="accent-text">{PROFILE.name}.</span>
+              I build{' '}
+              <span className="hero-headline-accent">ideas into</span>{' '}
+              software.
             </motion.h1>
 
             <motion.p
-              className="hero-lead"
-              initial={{ opacity: 0, y: 14 }}
+              className="hero-subtitle hero-typed-line"
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.54, delay: 0.2, ease: EASE }}
+              transition={{ duration: 0.5, delay: 0.22, ease: EASE }}
             >
-              {PROFILE.description}
+              <span className="visually-hidden">
+                I&apos;m a Software Engineering Student, Developer, Problem
+                Solver, and Tech Enthusiast.
+              </span>
+              <span className="hero-typed-prefix" aria-hidden="true">
+                I&apos;m a{' '}
+              </span>
+              <span className="hero-typed-slot" aria-hidden="true">
+                <span className="hero-typed-sizer">{LONGEST_ROLE}</span>
+                <span className="hero-typed-live">
+                  <span className="hero-typed-value">{typedText}</span>
+                  {!prefersReduced && (
+                    <span
+                      className={`hero-typed-cursor ${isCursorPaused ? 'is-blinking' : ''
+                        }`}
+                    />
+                  )}
+                </span>
+              </span>
             </motion.p>
 
             <motion.div
               className="hero-actions"
-              initial={{ opacity: 0, y: 12 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.28, ease: EASE }}
             >
               <motion.a
                 href="#projects"
-                className="btn btn-primary"
+                className="btn btn-primary hero-cta-primary"
                 whileHover={prefersReduced ? undefined : { y: -2 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
               >
-                <span>Explore My Projects</span>
-                <ArrowRight size={17} aria-hidden="true" />
+                <span>Explore Projects</span>
+                <ArrowRight size={16} aria-hidden="true" />
               </motion.a>
 
               <motion.a
                 href="#resume"
-                className="btn btn-secondary"
+                className="btn btn-secondary hero-cta-secondary"
                 whileHover={prefersReduced ? undefined : { y: -2 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.98 }}
               >
-                <FileText size={17} aria-hidden="true" />
-                <span>View Resume</span>
+                <FileText size={16} aria-hidden="true" />
+                <span>Resume</span>
               </motion.a>
             </motion.div>
 
-            <motion.div
-              className="hero-social-row"
-              initial={{ opacity: 0 }}
+            {/* Social Links — Direct GitHub, LinkedIn, LeetCode & Email */}
+            <motion.nav
+              className="hero-socials"
+              aria-label="Social links"
+              initial={prefersReduced ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.36, ease: EASE }}
+              transition={{ duration: 0.48, delay: 0.4, ease: EASE }}
             >
-              <span className="hero-social-label">Connect</span>
-              <SocialLinks scrollToContact />
-            </motion.div>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-btn"
+                aria-label="GitHub profile (opens in new tab)"
+                title="GitHub"
+              >
+                <SiGithub size={17} aria-hidden="true" />
+                <span>GitHub</span>
+              </a>
+
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-btn hero-social-btn--linkedin"
+                aria-label="LinkedIn profile (opens in new tab)"
+                title="LinkedIn"
+              >
+                <FaLinkedin size={17} aria-hidden="true" />
+                <span>LinkedIn</span>
+              </a>
+
+              <a
+                href={PROFILE.leetcodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-social-btn hero-social-btn--leetcode"
+                aria-label="LeetCode profile (opens in new tab)"
+                title="LeetCode"
+              >
+                <SiLeetcode size={17} aria-hidden="true" />
+                <span>LeetCode</span>
+              </a>
+
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="hero-social-btn hero-social-btn--email"
+                aria-label={`Send email to ${PROFILE.email}`}
+                title="Email"
+              >
+                <MdEmail size={18} aria-hidden="true" />
+                <span>Email</span>
+              </a>
+            </motion.nav>
           </div>
 
-          <motion.aside
-            className="hero-dossier"
-            aria-label="Academic summary"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.58, delay: 0.18, ease: EASE }}
+          <motion.div
+            className="hero-visual-col"
+            initial={prefersReduced ? false : { opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.68, delay: 0.14, ease: EASE }}
           >
-            <div className="portrait-plate-wrap">
-              <div className="portrait-glow" aria-hidden="true" />
-              <div
-                className={`portrait-plate ${
-                  PROFILE.photoUrl ? 'portrait-plate--cutout' : ''
-                }`}
-              >
-                {PROFILE.photoUrl ? (
-                  <img
-                    src={PROFILE.photoUrl}
-                    alt={`Portrait of ${PROFILE.name}`}
-                    className="portrait-img portrait-img--cutout"
-                  />
-                ) : (
-                  <>
-                    <span className="portrait-name">{PROFILE.name}</span>
-                    <span className="portrait-caption">
-                      B.Tech · Software Engineering
-                    </span>
-                    <span className="portrait-subnote">
-                      MIT Academy of Engineering, Alandi
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
+            <HeroOrbitalVisual />
 
-            <dl className="dossier-ledger">
-              <div className="dossier-row">
-                <dt>Degree</dt>
-                <dd>B.Tech · 2nd Year SE</dd>
+            <motion.aside
+              className="hero-academic-snapshot"
+              aria-label="Academic snapshot"
+              initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.52, delay: 0.36, ease: EASE }}
+            >
+              <div className="hero-acad-score-wrap" aria-label="CGPA: 8.69/10">
+                <span className="hero-acad-label">CGPA:</span>
+                <div className="hero-acad-score">
+                  <span className="hero-acad-num">8.69</span>
+                  <span className="hero-acad-denom">/10</span>
+                </div>
               </div>
-              <div className="dossier-row">
-                <dt>College</dt>
-                <dd>MIT AOE, Alandi</dd>
-              </div>
-              <div className="dossier-row">
-                <dt>Core Focus</dt>
-                <dd>Java · Python · Web</dd>
-              </div>
-            </dl>
-          </motion.aside>
+
+              <span className="hero-acad-divider" aria-hidden="true" />
+
+              <ul className="hero-acad-details">
+                <li className="hero-acad-item hero-acad-item--primary">
+                  <GraduationCap size={14} aria-hidden="true" />
+                  <span>
+                    B.Tech · Software Engineering
+                    <span className="hero-acad-year">Second Year</span>
+                  </span>
+                </li>
+                <li className="hero-acad-item">
+                  <Building2 size={13} aria-hidden="true" />
+                  <span>MIT Academy of Engineering (MITAOE)</span>
+                </li>
+                <li className="hero-acad-item">
+                  <MapPin size={13} aria-hidden="true" />
+                  <span>Alandi, Pune</span>
+                </li>
+              </ul>
+            </motion.aside>
+          </motion.div>
         </div>
 
-        <motion.div
-          className="hero-scroll-footer"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.45, ease: EASE }}
-        >
-          <a href="#about" className="hero-scroll-indicator">
-            <span className="hero-scroll-line" aria-hidden="true" />
-            <span>About &amp; Projects</span>
+        {/* Bottom Scroll Indicator */}
+        <div className="hero-bottom-bar">
+          <motion.a
+            href="#about"
+            className="hero-scroll-indicator"
+            initial={prefersReduced ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.46, ease: EASE }}
+          >
+            <span className="hero-scroll-text">Scroll to explore</span>
             <motion.span
-              className="hero-scroll-arrow"
+              className="hero-scroll-pill"
               aria-hidden="true"
-              animate={prefersReduced ? undefined : { y: [0, 3, 0] }}
+              animate={prefersReduced ? undefined : { y: [0, 4, 0] }}
               transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <ArrowDown size={13} />
+              <ArrowDown size={14} />
             </motion.span>
-          </a>
-        </motion.div>
+          </motion.a>
+        </div>
       </div>
     </section>
   );

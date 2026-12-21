@@ -1,11 +1,5 @@
 import {
-  SiC,
-  SiCplusplus,
-  SiPython,
-  SiJavascript,
   SiTypescript,
-  SiHtml5,
-  SiCss,
   SiReact,
   SiNextdotjs,
   SiVite,
@@ -13,31 +7,26 @@ import {
   SiFramer,
   SiNodedotjs,
   SiExpress,
-  SiMongodb,
-  SiSupabase,
-  SiPostgresql,
   SiSqlite,
   SiFastapi,
   SiLeaflet,
-  SiDocker,
+  SiVercel,
+  SiRender,
   SiNginx,
   SiI18Next,
   SiFontawesome,
-  SiGit,
   SiGithub,
-  SiLinux,
-  SiStreamlit,
   SiOpengl,
 } from 'react-icons/si';
-import { FaJava } from 'react-icons/fa6';
-import { VscVscode } from 'react-icons/vsc';
 import {
   Database,
   Binary,
   BarChart3,
   Cpu,
   Code2,
+  Infinity as InfinityIcon,
   Layers,
+  Sparkles,
   FileText,
   ScanEye,
 } from 'lucide-react';
@@ -47,17 +36,43 @@ import {
  * calibrated for strong visibility on the dark midnight-indigo (#12123E) theme.
  */
 const TECH_MAP = {
-  c: { Icon: SiC, color: '#A8B9CC' },
-  'c++': { Icon: SiCplusplus, color: '#659AD2' },
-  java: { Icon: FaJava, color: '#ED8B00' },
-  'oop with java': { Icon: FaJava, color: '#ED8B00' },
-  python: { Icon: SiPython, color: '#4B9CE2' },
-  html: { Icon: SiHtml5, color: '#E34F26' },
-  html5: { Icon: SiHtml5, color: '#E34F26' },
-  css: { Icon: SiCss, color: '#4C9AFF' },
-  css3: { Icon: SiCss, color: '#4C9AFF' },
-  javascript: { Icon: SiJavascript, color: '#F7DF1E' },
-  'basic javascript': { Icon: SiJavascript, color: '#F7DF1E' },
+  // Authentic official multi-color brand SVGs/PNGs bundled in public/tech/
+  c: { img: '/tech/c.svg', color: '#A9BACD', label: 'C' },
+  'c++': { img: '/tech/cplusplus.svg', color: '#659AD2', label: 'C++' },
+  java: { img: '/tech/java.svg', color: '#ED8B00', label: 'Java' },
+  'oop with java': { img: '/tech/java.svg', color: '#ED8B00', label: 'Java' },
+  python: { img: '/tech/python.svg', color: '#4B9CE2', label: 'Python' },
+  html: { img: '/tech/html5.svg', color: '#E34F26', label: 'HTML5' },
+  html5: { img: '/tech/html5.svg', color: '#E34F26', label: 'HTML5' },
+  css: { img: '/tech/css3.svg', color: '#264DE4', label: 'CSS3' },
+  css3: { img: '/tech/css3.svg', color: '#264DE4', label: 'CSS3' },
+  javascript: { img: '/tech/javascript.svg', color: '#F7DF1E', label: 'JavaScript' },
+  'basic javascript': { img: '/tech/javascript.svg', color: '#F7DF1E', label: 'JavaScript' },
+  mongodb: { img: '/tech/mongodb.svg', color: '#47A248', label: 'MongoDB' },
+  supabase: { img: '/tech/supabase.svg', color: '#3ECF8E', label: 'Supabase' },
+  postgresql: { img: '/tech/postgresql.svg', color: '#699ECA', label: 'PostgreSQL' },
+  docker: { img: '/tech/docker.svg', color: '#2496ED', label: 'Docker' },
+  'github actions': { img: '/tech/githubactions.svg', color: '#2088FF', label: 'GitHub Actions' },
+  tableau: { img: '/tech/tableau.svg', color: '#E97627', label: 'Tableau' },
+  orange: { img: '/tech/orange.png', color: '#FF8C1A', label: 'Orange Data Mining' },
+  antigravity: { img: '/tech/antigravity.svg', color: '#9C97F1', label: 'Google Antigravity' },
+  git: { img: '/tech/git.svg', color: '#F05032', label: 'Git' },
+  'vs code': { img: '/tech/vscode.svg', color: '#007ACC', label: 'Visual Studio Code' },
+  'visual studio code': { img: '/tech/vscode.svg', color: '#007ACC', label: 'Visual Studio Code' },
+  'code::blocks': { img: '/tech/codeblocks.svg', color: '#4C9AFF', label: 'Code::Blocks' },
+  linux: { img: '/tech/linux.svg', color: '#FCC624', label: 'Linux' },
+  streamlit: { img: '/tech/streamlit.svg', color: '#FF4B4B', label: 'Streamlit' },
+
+  // Official monochrome marks calibrated for high contrast on dark indigo
+  github: { Icon: SiGithub, color: '#FFFFFF' },
+  vercel: { Icon: SiVercel, color: '#FFFFFF' },
+  render: { Icon: SiRender, color: '#46E3B7' },
+
+  // Recognizable conceptual icons where no official brand logo exists
+  'ci/cd': { Icon: InfinityIcon, color: '#38BDF8' },
+  'prompt engineering': { Icon: Sparkles, color: '#C084FC' },
+
+  // Existing mappings used by Projects / Coursework sections
   typescript: { Icon: SiTypescript, color: '#3178C6' },
   react: { Icon: SiReact, color: '#61DAFB' },
   'next.js': { Icon: SiNextdotjs, color: '#FFFFFF' },
@@ -66,25 +81,16 @@ const TECH_MAP = {
   'framer motion': { Icon: SiFramer, color: '#BB7BFF' },
   'node.js': { Icon: SiNodedotjs, color: '#5FA04E' },
   express: { Icon: SiExpress, color: '#E2E8F0' },
-  mongodb: { Icon: SiMongodb, color: '#47A248' },
-  supabase: { Icon: SiSupabase, color: '#3ECF8E' },
-  postgresql: { Icon: SiPostgresql, color: '#699ECA' },
   sqlite: { Icon: SiSqlite, color: '#6BA7CC' },
   fastapi: { Icon: SiFastapi, color: '#009688' },
   leaflet: { Icon: SiLeaflet, color: '#7AC943' },
-  docker: { Icon: SiDocker, color: '#2496ED' },
   nginx: { Icon: SiNginx, color: '#009639' },
   i18next: { Icon: SiI18Next, color: '#26A69A' },
   'font awesome': { Icon: SiFontawesome, color: '#538DD7' },
   pypdf2: { Icon: FileText, color: '#9C97F1' },
   recharts: { Icon: BarChart3, color: '#38BDF8' },
   yolov8: { Icon: ScanEye, color: '#AA6BE4' },
-  git: { Icon: SiGit, color: '#F05032' },
-  github: { Icon: SiGithub, color: '#FFFFFF' },
-  'vs code': { Icon: VscVscode, color: '#38BDF8' },
-  linux: { Icon: SiLinux, color: '#FCC624' },
   opengl: { Icon: SiOpengl, color: '#78B7D8' },
-  streamlit: { Icon: SiStreamlit, color: '#FF4B4B' },
   sql: { Icon: Database, color: '#9C97F1' },
   'data visualization': { Icon: BarChart3, color: '#AA6BE4' },
   'data structures & algorithms': { Icon: Binary, color: '#9C97F1' },
@@ -101,10 +107,33 @@ export default function TechIcon({
   name,
   size = 16,
   colored = false,
+  decorative = true,
   className = '',
 }) {
   const key = (name || '').toLowerCase().trim();
   const entry = TECH_MAP[key] || { Icon: Code2, color: '#9C97F1' };
+
+  if (entry.img) {
+    return (
+      <span
+        className={`tech-icon tech-icon--asset ${colored ? 'tech-icon--colored' : ''} ${className}`}
+        style={colored ? { '--tech-glow': entry.color } : undefined}
+        aria-hidden={decorative || undefined}
+      >
+        <img
+          src={entry.img}
+          alt={decorative ? '' : `${entry.label || name} logo`}
+          width={size}
+          height={size}
+          loading="lazy"
+          decoding="async"
+          className="tech-icon-img"
+          style={{ width: size, height: size }}
+        />
+      </span>
+    );
+  }
+
   const Icon = entry.Icon;
 
   return (

@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail } from 'lucide-react';
+import { SiLeetcode } from 'react-icons/si';
 import { useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -54,6 +55,16 @@ export default function SocialLinks({
           href="#contact"
           onClick={handleContactScroll}
           className="social-icon-link"
+          aria-label="Go to Contact section for LeetCode link"
+        >
+          <SiLeetcode size={19} aria-hidden="true" />
+          {showLabels && <span>LeetCode</span>}
+        </a>
+
+        <a
+          href="#contact"
+          onClick={handleContactScroll}
+          className="social-icon-link"
           aria-label="Go to Contact section for Email address"
         >
           <Mail size={19} aria-hidden="true" />
@@ -99,6 +110,19 @@ export default function SocialLinks({
           <Linkedin size={19} aria-hidden="true" />
           {showLabels && <span>LinkedIn (Pending)</span>}
         </button>
+      )}
+
+      {PROFILE.leetcodeUrl && (
+        <a
+          href={PROFILE.leetcodeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="social-icon-link"
+          aria-label="Varsharani Patil on LeetCode (opens in new tab)"
+        >
+          <SiLeetcode size={19} aria-hidden="true" />
+          {showLabels && <span>LeetCode</span>}
+        </a>
       )}
 
       {showNote && !PROFILE.linkedinUrl && (

@@ -11,7 +11,7 @@ import {
   MapPin,
   Send,
 } from 'lucide-react';
-import { SiGithub } from 'react-icons/si';
+import { SiGithub, SiLeetcode } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { PROFILE } from '../data/portfolioData';
@@ -316,6 +316,20 @@ export default function Contact() {
                   <FaLinkedin size={20} />
                 </span>
                 <span className="compact-social-label">LinkedIn</span>
+              </motion.a>
+
+              <motion.a
+                href={PROFILE.leetcodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="compact-social-link"
+                aria-label="Open LeetCode profile (opens in new tab)"
+                whileHover={prefersReduced ? undefined : { y: -2 }}
+              >
+                <span className="dossier-brand-icon dossier-brand-icon--leetcode" aria-hidden="true">
+                  <SiLeetcode size={19} />
+                </span>
+                <span className="compact-social-label">LeetCode</span>
               </motion.a>
 
               <motion.a

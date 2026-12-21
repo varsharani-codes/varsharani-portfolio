@@ -1,5 +1,5 @@
 import { ArrowUp } from 'lucide-react';
-import { SiGithub } from 'react-icons/si';
+import { SiGithub, SiLeetcode } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { PROFILE } from '../data/portfolioData';
@@ -51,6 +51,17 @@ export default function Footer() {
           >
             <FaLinkedin size={15} className="footer-icon footer-icon--linkedin" aria-hidden="true" />
             <span>LinkedIn</span>
+          </a>
+
+          <a
+            href={PROFILE.leetcodeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-social-link"
+            aria-label="Open LeetCode profile (opens in new tab)"
+          >
+            <SiLeetcode size={14} className="footer-icon footer-icon--leetcode" aria-hidden="true" />
+            <span>LeetCode</span>
           </a>
 
           <a

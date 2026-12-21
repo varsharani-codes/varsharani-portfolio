@@ -25,8 +25,8 @@ export const PROFILE = {
   showStatusBadge: true,
   statusLabel: 'MIT Academy of Engineering · Alandi',
 
-  // Temporary profile image — replace public/images/hero-profile.png (or update this path) later.
-  photoUrl: '/images/hero-profile.png',
+  // Profile photo displayed in the Hero section.
+  photoUrl: '/images/hero-profile.jpg',
 
   // Drop your resume PDF in public/resume.pdf.
   resumePath: '/resume.pdf',
@@ -39,6 +39,7 @@ export const PROFILE = {
   // Social & Contact Links
   githubUrl: 'https://github.com/varsharani-codes',
   linkedinUrl: 'https://www.linkedin.com/in/varsharanipatil/',
+  leetcodeUrl: 'https://leetcode.com/u/VARSHARANI_SHIVAJI_PATIL/',
   email: 'varsharani.0922@gmail.com',
 
   // Optional Formspree integration for live contact form submission.
@@ -103,74 +104,111 @@ export const ABOUT = {
  * Exact learned technologies displayed with official brand colors and logos.
  */
 export const SKILL_ITEMS = [
-  'C',
-  'C++',
   'Java',
   'Python',
-  'HTML5',
-  'CSS3',
+  'C',
+  'C++',
+  'HTML',
+  'CSS',
   'JavaScript',
+  'Supabase',
+  'PostgreSQL',
+  'MongoDB',
+  'VS Code',
+  'Antigravity',
   'Git',
   'GitHub',
   'Linux',
-  'OpenGL',
-  'Data Visualization',
+  'Streamlit',
+  'Code::Blocks',
+  'Prompt Engineering',
+  'Tableau',
+  'Orange',
+  'Docker',
+  'GitHub Actions',
+  'CI/CD',
+  'Vercel',
+  'Render',
 ];
 
 /**
- * Structured skill taxonomy distinguishing technologies used in projects
- * from areas studied through academic coursework (zero exaggerated levels).
+ * Structured skill taxonomy organized across seven core categories
+ * with zero duplicates and zero exaggerated proficiency levels.
  */
 export const SKILL_GROUPS = [
   {
-    id: 'programming',
-    title: 'Programming',
+    id: 'programming-languages',
+    title: 'Programming Languages',
     items: [
-      { name: 'Java', basis: 'Projects & Coursework' },
-      { name: 'Python', basis: 'Projects & Study' },
-      { name: 'C', basis: 'Coursework' },
-      { name: 'C++', basis: 'Coursework' },
+      { name: 'Java' },
+      { name: 'Python' },
+      { name: 'C' },
+      { name: 'C++' },
     ],
   },
   {
-    id: 'web',
+    id: 'web-development',
     title: 'Web Development',
     items: [
-      { name: 'HTML', basis: 'Projects & Coursework' },
-      { name: 'CSS', basis: 'Projects & Coursework' },
-      { name: 'JavaScript', basis: 'Projects & Coursework' },
+      { name: 'HTML' },
+      { name: 'CSS' },
+      { name: 'JavaScript' },
     ],
   },
   {
-    id: 'cs',
-    title: 'Computer Science',
+    id: 'databases-backend',
+    title: 'Databases & Backend Services',
     items: [
-      { name: 'Data Structures', basis: 'Coursework' },
-      { name: 'OOP with Java', basis: 'Projects & Coursework' },
-      { name: 'Assembly Language', basis: 'Coursework' },
+      { name: 'Supabase' },
+      { name: 'PostgreSQL' },
+      { name: 'MongoDB' },
     ],
   },
   {
-    id: 'tools',
-    title: 'Development Tools',
+    id: 'dev-tools-ides',
+    title: 'Development Tools & IDEs',
     items: [
-      { name: 'Git', basis: 'Projects & Study' },
-      { name: 'GitHub', basis: 'Projects & Study' },
-      { name: 'Linux', basis: 'Coursework' },
+      { name: 'VS Code', title: 'Visual Studio Code (VS Code)' },
+      { name: 'Antigravity' },
+      { name: 'Git' },
+      { name: 'GitHub' },
+      { name: 'Linux' },
+      { name: 'Streamlit' },
+      {
+        name: 'Code::Blocks',
+        note: 'Computer Graphics',
+        title: 'Code::Blocks (used for Computer Graphics development)',
+      },
     ],
   },
   {
-    id: 'other',
-    title: 'Other Technical Areas',
+    id: 'ai-prompting',
+    title: 'AI & Prompting',
+    items: [{ name: 'Prompt Engineering' }],
+  },
+  {
+    id: 'data-visualization',
+    title: 'Data Visualization',
     items: [
-      { name: 'OpenGL', basis: 'Coursework' },
-      { name: 'Data Visualization', basis: 'Coursework' },
+      { name: 'Tableau' },
+      { name: 'Orange' },
+    ],
+  },
+  {
+    id: 'devops-deployment',
+    title: 'DevOps & Deployment',
+    items: [
+      { name: 'Docker' },
+      { name: 'GitHub Actions' },
+      { name: 'CI/CD' },
+      { name: 'Vercel' },
+      { name: 'Render' },
     ],
   },
 ];
 
 /**
- * Projects — Verified App Showcases (5 projects across 3 groups)
+ * Projects — Verified App Showcases (6 projects across 4 groups)
  * Every technology, feature, commit-verified contribution, and screenshot below
  * is sourced directly from the project repositories and user-supplied captures.
  */
@@ -244,40 +282,44 @@ export const PROJECT_GROUPS = [
       {
         id: 'crewforge-ai',
         title: 'CrewForge AI',
-        category: 'Software Development Project',
-        scope: 'Team Project',
-        type: 'Full-Stack Event Staffing Platform',
-        statusBadge: 'Full-Stack · Team',
+        category: 'Software Prototype · Team Twin Tech',
+        scope: 'Team Twin Tech · Prototype',
+        scopeBadge: 'Team Twin Tech',
+        type: 'Software Prototype · Event Staffing & Crew Assembly',
+        statusBadge: 'Prototype · Team Twin Tech',
         problem:
-          'Event organizers struggle to assemble reliable freelance crews across availability, budget, skills, and location while safeguarding critical roles against last-minute dropouts.',
+          'Event organizers, festival directors, and production managers struggle to coordinate reliable freelance crews across skills, availability, budgets, and locations—and risk disruption when critical roles (such as sound engineers, photographers, or security) drop out last minute.',
+        workflow:
+          'Organizers create and manage events through Draft, Published, In Progress, Completed, and Cancelled stages. A 5-factor matching engine scores candidates on skills, availability, reliability, budget fit, and proximity while flagging schedule conflicts. High-risk roles can be paired with standby backups for 1-click replacement synced directly to crew call sheets.',
         contributionGroups: [
           {
-            label: 'Feature Development',
+            label: 'My Verified Feature Contributions',
             items: [
-              'Implemented crew certificate management',
-              'Added Help Center functionality',
-              'Developed event team approval functionality',
-              'Integrated mobile navigation',
-              'Integrated call sheet functionality',
+              'Added crew certificate management, Help Center, and event team approval workflows',
+              'Integrated mobile navigation updates and call sheet coordination',
+              'Synchronized live search with certificate, Help Center, and approval views',
             ],
           },
           {
-            label: 'Supporting Engineering',
+            label: 'My Verified Supporting Engineering',
             items: [
-              'Contributed to deployment preparation for Vercel and Render',
-              'Improved environment variable protection and .gitignore',
+              'Prepared deployment configuration for Vercel (frontend) and Render (backend)',
+              'Improved environment variable protection and .gitignore hygiene',
               'Improved project README documentation',
             ],
           },
         ],
+        limitations:
+          'Developed as a team software prototype (not a commercial production product). Dashboard views currently blend sample events with live MongoDB records for demonstration.',
         shortDescription:
-          'A full-stack event staffing and crew assembly platform with role-based access, event lifecycle management, 5-factor explainable AI matching, and standby contingency pairing.',
+          'A team-built software prototype by Team Twin Tech that helps event organizers source, match, and coordinate freelance event crews with explainable scoring and backup pairing.',
         fullDescription:
-          'CrewForge AI enables Organizer, Freelancer, and Admin workflows backed by JWT and bcrypt authentication, MongoDB Atlas, and an Express REST API. Core capabilities include event lifecycle tracking (Draft to Completed), a 5-factor explainable matching engine (Skills 30%, Availability 25%, Reliability 20%, Budget 15%, Proximity 10%) with conflict detection, 1-click standby backup pairing, and automated backend test suites. GitHub contributions shown above reflect non-merge feature and supporting engineering commits.',
+          'CrewForge AI is a team-developed software prototype created by Team Twin Tech to simplify event staffing and crew coordination for organizers, freelancers, and admins. Built on React, TypeScript, Express, and MongoDB Atlas, it pairs role-based access (JWT and bcrypt) with event lifecycle tracking, a 5-factor explainable matching engine, conflict detection, and 1-click standby backup pairing. It is presented as an academic/team prototype rather than a commercial production platform.',
         highlights: [
-          'Role-based authentication (Organizer, Freelancer, Admin) using JWT & bcrypt',
-          '5-factor explainable crew matching engine with conflict detection',
-          'Standby contingency backup pairing, certificates, Help Center, and call sheets',
+          'Multi-role Organizer, Freelancer, and Admin workflows backed by JWT & bcrypt authentication',
+          '5-factor explainable crew matching (Skills 30%, Availability 25%, Reliability 20%, Budget 15%, Proximity 10%) with conflict detection',
+          'Standby backup pairing synced with live assignments and crew call sheets',
+          'Global live search, mobile slide-over navigation, and offline cache fallback',
         ],
         techStack: [
           'React',
@@ -338,29 +380,34 @@ export const PROJECT_GROUPS = [
       {
         id: 'vasundhara-ai',
         title: 'Vasundhara AI',
-        category: 'College Team Project',
-        scope: 'Team Project · 5 Members',
-        type: 'AI-Based Litter Detection & Hotspot Mapping',
-        statusBadge: 'College Team Project',
+        category: 'EVS Group Project · 5-Member Team',
+        scope: 'Five-Member College Team',
+        scopeBadge: '5-Member Team',
+        type: 'AI-Powered Litter Detection & Pollution Hotspot Mapping',
+        statusBadge: 'EVS Group Project · 5 Members',
         problem:
-          'Public litter reporting lacks spatial clustering, municipal boundary isolation, and verifiable end-to-end cleanup tracking across city jurisdictions.',
+          'Public litter reporting is often scattered without reliable GPS location data, duplicate reports inflate urgency, and communities lack clear visibility from initial complaint to verified cleanup.',
+        workflow:
+          'Citizens submit litter photos with GPS coordinates, which the backend checks against municipal boundaries (PMC and PCMC). Photos pass through a YOLOv8/TACO-compatible vision triage pipeline, nearby complaints are clustered into pollution hotspots (≤300m radius with deduplication) and ranked with a 5-factor priority score, and officers/crews track cleanup through photo verification and Recharts dashboards.',
         contributionLabel: 'My Verified Contributions (5-Member Team)',
         contributionItems: [
-          'Contributed to the project rebranding from EcoWatchAI to Vasundhara AI',
-          'Integrated the official project emblem',
-          'Improved website page content',
-          'Contributed to FastAPI backend integration',
-          'Participated in application stabilization',
-          'Contributed to cross-service synchronization',
+          'Led the rebranding from EcoWatchAI to Vasundhara AI across repository references and workspace files',
+          'Integrated the official Vasundhara AI emblem',
+          'Improved website page content for clearer presentation',
+          'Contributed to promoting the FastAPI backend integration',
+          'Participated in Phase 1 application stabilization and cross-service synchronization',
         ],
+        limitations:
+          'The team’s computer-vision module includes a YOLOv8/TACO pipeline that transparently uses a heuristic fallback when local PyTorch weights are unavailable, and 2D images cannot physically measure waste weight. Current GeoJSON boundary checks cover PMC and PCMC, with broader city uploads, cloud object storage, and offline PWA sync documented as future improvements.',
         shortDescription:
-          'A collaborative 5-member college project (not a hackathon project) enabling litter reporting, geospatial hotspot clustering, municipal officer triage, and verified cleanup tracking.',
+          'A five-member EVS college group project connecting citizen litter reporting, AI-assisted image triage, and interactive map hotspot visualization to support cleaner urban waste management.',
         fullDescription:
-          'Vasundhara AI is a five-member collaborative college engineering project combining a React 18/Vite/Leaflet frontend with a FastAPI/SQLAlchemy backend (PostgreSQL/SQLite WAL), YOLOv8/TACO computer-vision triage (with heuristic fallback), multi-tenant municipal RBAC, and Docker/Nginx deployment. My individual work focused on rebranding from EcoWatchAI, official emblem integration, page content improvements, FastAPI backend integration, stabilization, and cross-service sync — distinct from the broader team’s AI and backend build.',
+          'Vasundhara AI is a five-member Environmental Studies (EVS) college group project focused on litter detection and pollution hotspot mapping. Built with React, Vite, Tailwind CSS, Leaflet, Recharts, Python, FastAPI, PostgreSQL/SQLite (WAL), and Docker/Nginx, it brings citizens, municipal officers, and cleanup teams onto one map-based platform—helping communities identify recurring dumping zones, reduce duplicate reporting, and track cleanup awareness and verification. My individual role focused on branding, content, FastAPI integration promotion, and stabilization rather than building the entire system or AI model.',
         highlights: [
-          'Citizen report-to-cleanup workflow with Leaflet GIS hotspot clustering (≤300m radius)',
-          'FastAPI backend with YOLOv8 litter triage pipeline & multi-tenant municipal RBAC',
-          'React lazy code-splitting, Recharts dashboards, and multi-stage Docker setup',
+          'Citizen photo-and-GPS litter reporting with GeoJSON municipal boundary validation (PMC & PCMC)',
+          'Leaflet GIS hotspot clustering (≤300m radius, deduplicated) and 5-factor priority scoring',
+          'FastAPI backend with YOLOv8/TACO-compatible triage pipeline (heuristic fallback when model weights are absent)',
+          'Multi-tenant municipal RBAC, Recharts analytics dashboards, and Docker/Nginx deployment setup',
         ],
         techStack: [
           'React',
@@ -380,6 +427,75 @@ export const PROJECT_GROUPS = [
         liveUrl: 'https://vasundhara-ai.vercel.app/',
         imageUrl: '/projects/vasundhara-ai.png',
         imageAlt: 'Vasundhara AI environmental intelligence platform screenshot',
+      },
+    ],
+  },
+  {
+    id: 'integrated-academic-projects',
+    title: 'INTEGRATED ACADEMIC PROJECT · SEMESTER 3',
+    subtitle: 'Four Core Software Engineering Subjects Integrated into One Application',
+    filterLabel: 'Integrated Academic',
+    projects: [
+      {
+        id: 'clash-of-bytes',
+        title: 'Clash of Bytes',
+        category: 'INTEGRATED ACADEMIC PROJECT · SEMESTER 3',
+        scope: 'Team Project',
+        type: 'Two-Player Fighting Game',
+        statusBadge: 'Integrated Academic Project · Semester 3',
+        shortDescription:
+          'A two-player fighting game developed as an integrated third-semester team project, combining concepts and practical implementations from four core Software Engineering subjects into one interactive application.',
+        fullDescription:
+          'Clash of Bytes is a two-player fighting game developed as a team-based integrated academic project for the third semester. It combines concepts and practical implementations from four core Software Engineering subjects—Computer Graphics, Data Structures & Algorithms, Computer Organization & Architecture, and Object-Oriented Programming with Java—into one interactive application.',
+        subjectIntegration: [
+          {
+            code: 'CG',
+            subject: 'Computer Graphics',
+            items: [
+              'Bresenham Line and Circle Algorithms',
+              '2D Clipping',
+              'Shading and 3D Transformations',
+              'Interactive graphics practicals',
+            ],
+          },
+          {
+            code: 'DSA',
+            subject: 'Data Structures & Algorithms',
+            items: [
+              'Linked Lists',
+              'Stack and Queue',
+              'Searching and Sorting',
+              'Hashing and Sparse Matrices',
+            ],
+          },
+          {
+            code: 'COA',
+            subject: 'Computer Organization & Architecture',
+            items: [
+              '80386 ALU Simulation',
+              'x86-64 Assembly Damage Engine',
+              'Hex to Packed-BCD Conversion',
+              'Control Unit Micro-Decoder',
+            ],
+          },
+          {
+            code: 'OOP',
+            subject: 'Object-Oriented Programming with Java',
+            items: [
+              'Inheritance and Polymorphism',
+              'Java Collections',
+              'Exception Handling',
+              'Generics and File Handling',
+              'Swing GUI',
+            ],
+          },
+        ],
+        subjectTags: ['CG', 'DSA', 'COA', 'OOP with Java'],
+        techStack: ['Java', 'Swing GUI', 'x86-64 Assembly'],
+        repoUrl: 'https://github.com/varsharani-codes/Clash-Of-Bytes',
+        liveUrl: 'https://clash-of-bytes-game-frontend.vercel.app/',
+        imageUrl: '/projects/clash-of-bytes.jpg',
+        imageAlt: 'Clash of Bytes two-player fighting game gameplay screenshot showing Ironclad Warrior vs Shadow Ninja in the Victorian Mansion Grand Hall',
       },
     ],
   },

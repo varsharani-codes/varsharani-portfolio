@@ -31,8 +31,15 @@ function MarqueeSequence({ isClone = false }) {
                 <li
                   key={`${isClone ? 'clone-' : ''}${item.name}`}
                   className="marquee-card"
+                  title={item.title || item.name}
+                  aria-label={!isClone && item.title ? item.title : undefined}
                 >
-                  <TechIcon name={item.name} size={18} colored />
+                  <TechIcon
+                    name={item.name}
+                    size={28}
+                    colored
+                    decorative={isClone}
+                  />
                   <span className="marquee-card-label">{item.name}</span>
                 </li>
               ))}
@@ -48,7 +55,7 @@ function MarqueeSequence({ isClone = false }) {
 
 /**
  * Technical Competencies — Compact Horizontal Technology-Logo Marquee.
- * - 5 clearly labeled, visually separated categories covering all 15 skills.
+ * - 7 clearly labeled, visually separated categories covering all 25 skills.
  * - Small, uniform rounded cards with colorful official logos and names.
  * - Continuous seamless right-to-left loop; pauses on hover/focus or toggle.
  * - Touch-scrollable on mobile; static wrapping layout for reduced motion.
@@ -71,8 +78,9 @@ export default function Skills() {
               Tools &amp; Technologies
             </h2>
             <p className="section-subtitle">
-              Languages, web fundamentals, computer science foundations, and
-              development tools organized across five core areas.
+              Programming languages, web development, databases, developer
+              tools, AI prompting, data visualization, and deployment organized
+              across seven core areas.
             </p>
           </div>
 
@@ -112,7 +120,7 @@ export default function Skills() {
         <div
           className={`skills-marquee reveal ${paused ? 'is-paused' : ''}`}
           role="region"
-          aria-label="Scrolling technology logo cards across five categories"
+          aria-label="Scrolling technology logo cards across seven categories"
         >
           <div className="marquee-track">
             <MarqueeSequence />
