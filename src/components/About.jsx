@@ -1,40 +1,43 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Code2, Sparkles, Users } from 'lucide-react';
+import { Code2, Sparkles, Terminal, Users } from 'lucide-react';
 import './About.css';
 
 const CODE_TABS = [
   {
     id: 'academic',
-    label: 'Academic',
+    label: 'academic.js',
     lines: [
       { kw: 'const', plain: ' education = {' },
-      { prop: '  degree', val: '"B.Tech Software Engineering"', type: 'str' },
-      { prop: '  college', val: '"MIT Academy of Engineering, Alandi"', type: 'str' },
-      { prop: '  semesters', val: '"Sem 1: 8.48 · Sem 2: 8.9 SGPA"', type: 'str' },
+      { prop: '  degree', val: '"B.Tech Software Engineering"', type: 'str', comma: true },
+      { prop: '  year', val: '"Second Year (2025–2029)"', type: 'str', comma: true },
+      { prop: '  college', val: '"MIT Academy of Engineering, Alandi"', type: 'str', comma: true },
+      { prop: '  cgpa', val: '"8.69 / 10"', type: 'str', comma: true },
       { plain: '};' },
     ],
   },
   {
     id: 'technical',
-    label: 'Technical',
+    label: 'stack.js',
     lines: [
-      { kw: 'const', plain: ' learning = {' },
-      { prop: '  languages', val: '["C", "C++", "Java", "Python"]', type: 'arr' },
-      { prop: '  web', val: '["HTML5", "CSS3", "JavaScript"]', type: 'arr' },
-      { prop: '  coursework', val: '"DSA, OpenGL & COA Basics"', type: 'str' },
+      { kw: 'const', plain: ' stack = {' },
+      { prop: '  languages', val: '["Java", "Python", "C", "C++"]', type: 'arr', comma: true },
+      { prop: '  web', val: '["HTML", "CSS", "JavaScript"]', type: 'arr', comma: true },
+      { prop: '  databases', val: '["Supabase", "PostgreSQL", "MongoDB"]', type: 'arr', comma: true },
+      { prop: '  tools', val: '["Git", "GitHub", "Docker", "Linux"]', type: 'arr', comma: true },
       { plain: '};' },
     ],
   },
   {
     id: 'projects',
-    label: 'Projects',
+    label: 'projects.js',
     lines: [
-      { kw: 'const', plain: ' built = [' },
-      { prop: '  collegeProject', val: '"Vasundhara AI"', type: 'str' },
-      { prop: '  pythonApp', val: '"PDF Summarizer"', type: 'str' },
-      { prop: '  javaDesktop', val: '"Clash of Bytes"', type: 'str' },
-      { plain: '];' },
+      { kw: 'const', plain: ' projects = {' },
+      { prop: '  teamPrototype', val: '"CrewForge AI"', type: 'str', comma: true },
+      { prop: '  evsGroup', val: '"Vasundhara AI"', type: 'str', comma: true },
+      { prop: '  sem3Integrated', val: '"Clash of Bytes"', type: 'str', comma: true },
+      { prop: '  individual', val: '["Nisarg_Connect", "PDF-Summarizer"]', type: 'arr', comma: true },
+      { plain: '};' },
     ],
   },
 ];
@@ -63,8 +66,10 @@ const INTEREST_STRIP = [
 const EASE = [0.22, 1, 0.36, 1];
 
 /**
- * Personalized "About Me" section grounded strictly in verified academic
- * and technical facts—no generic slogans or fake file metadata.
+ * Developer Profile (`whoami`) section:
+ * - Tech-native heading replacing generic "About Me"
+ * - Balanced 2-column top layout: concise intro + valid interactive code panel
+ * - Full-width aligned 3-column focus strip underneath
  */
 export default function About() {
   const [activeTab, setActiveTab] = useState('academic');
@@ -72,29 +77,38 @@ export default function About() {
   const currentTab = CODE_TABS.find((t) => t.id === activeTab) || CODE_TABS[0];
 
   return (
-    <section id="about" tabIndex={-1} className="section section-alt about-section">
+    <section
+      id="about"
+      tabIndex={-1}
+      className="section section-alt about-section"
+      aria-labelledby="about-heading"
+    >
       <div className="container">
-        <div className="editorial-chapter">
-          <motion.div
-            className="editorial-rail"
-            initial={{ opacity: 0, y: 18 }}
+        <div className="about-layout">
+          {/* Section Header */}
+          <motion.header
+            className="about-header"
+            initial={prefersReduced ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: EASE }}
           >
-            <div className="section-header">
-              <span className="section-eyebrow">About</span>
-              <h2 className="section-title">About Me</h2>
-              <p className="section-subtitle">
-                MIT Academy of Engineering · Alandi, Pune
-              </p>
-            </div>
-          </motion.div>
+            <span className="section-eyebrow">System Profile</span>
+            <h2 id="about-heading" className="about-tech-title">
+              <Terminal size={24} className="about-title-icon" aria-hidden="true" />
+              <span className="about-title-prompt" aria-hidden="true">$</span>
+              <span>whoami</span>
+            </h2>
+            <p className="section-subtitle">
+              MIT Academy of Engineering · Alandi, Pune
+            </p>
+          </motion.header>
 
-          <div className="about-body">
+          {/* Balanced Two-Column Row: Concise Intro + Interactive Profile Code Panel */}
+          <div className="about-main-grid">
             <motion.div
-              className="about-copy"
-              initial={{ opacity: 0, y: 16 }}
+              className="about-copy-card"
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.52, delay: 0.05, ease: EASE }}
@@ -123,38 +137,24 @@ export default function About() {
             </motion.div>
 
             <motion.div
-              className="about-spec-strip"
-              aria-label="Areas of focus"
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-            >
-              {INTEREST_STRIP.map(({ index, label, value, Icon }) => (
-                <div key={index} className="spec-strip-item">
-                  <div className="spec-strip-top">
-                    <span className="spec-strip-index">{index}</span>
-                    <Icon size={15} className="spec-strip-icon" aria-hidden="true" />
-                  </div>
-                  <p className="spec-strip-label">{label}</p>
-                  <p className="spec-strip-value">{value}</p>
-                </div>
-              ))}
-            </motion.div>
-
-            <motion.div
               className="ts-panel"
-              initial={{ opacity: 0, y: 16 }}
+              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.5, delay: 0.14, ease: EASE }}
+              transition={{ duration: 0.5, delay: 0.12, ease: EASE }}
             >
-              <div
-                className="ts-panel-bar"
-                role="tablist"
-                aria-label="Varsharani Patil profile overview"
-              >
-                <div className="ts-panel-tabs">
+              <div className="ts-panel-bar">
+                <div className="ts-panel-dots" aria-hidden="true">
+                  <span className="ts-dot ts-dot--red" />
+                  <span className="ts-dot ts-dot--amber" />
+                  <span className="ts-dot ts-dot--green" />
+                </div>
+
+                <div
+                  className="ts-panel-tabs"
+                  role="tablist"
+                  aria-label="Varsharani Patil profile overview"
+                >
                   {CODE_TABS.map((tab) => {
                     const isActive = tab.id === activeTab;
                     return (
@@ -212,7 +212,7 @@ export default function About() {
                                 >
                                   {line.val}
                                 </span>
-                                <span className="tok-plain">;</span>
+                                {line.comma && <span className="tok-plain">,</span>}
                               </>
                             )}
                           </span>
@@ -224,6 +224,27 @@ export default function About() {
               </div>
             </motion.div>
           </div>
+
+          {/* Aligned Three-Column Focus Strip */}
+          <motion.div
+            className="about-spec-strip"
+            aria-label="Areas of focus"
+            initial={prefersReduced ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: EASE }}
+          >
+            {INTEREST_STRIP.map(({ index, label, value, Icon }) => (
+              <div key={index} className="spec-strip-item">
+                <div className="spec-strip-top">
+                  <span className="spec-strip-index">{index}</span>
+                  <Icon size={16} className="spec-strip-icon" aria-hidden="true" />
+                </div>
+                <p className="spec-strip-label">{label}</p>
+                <p className="spec-strip-value">{value}</p>
+              </div>
+            ))}
+          </motion.div>
         </div>
       </div>
     </section>

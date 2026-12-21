@@ -1,21 +1,74 @@
+/* ============================================================
+ * SYSTEM PROFILE (`whoami`) SECTION
+ * Organized header + balanced 2-column intro/code grid +
+ * aligned 3-column focus strip.
+ * Palette: #000021, #12123E, #AA6BE4, #9C97F1, #9999FB.
+ * ============================================================ */
+
 .about-section {
   position: relative;
 }
 
-.about-body {
+.about-layout {
   display: flex;
   flex-direction: column;
-  gap: 1.85rem;
+  gap: clamp(1.5rem, 2.8vw, 2.15rem);
 }
 
-.about-copy {
+/* Header with Tech-Native `whoami` Title */
+.about-header {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.about-tech-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.65rem, 1.3rem + 1.15vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.about-title-icon {
+  color: var(--accent-lavender);
+  flex-shrink: 0;
+}
+
+.about-title-prompt {
+  color: var(--accent-purple);
+  font-weight: 600;
+}
+
+/* Balanced Two-Column Grid (Intro + Interactive Code Panel) */
+.about-main-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.4rem, 2.6vw, 2.25rem);
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .about-main-grid {
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  }
+}
+
+.about-copy-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.05rem;
+  padding: 0.35rem 0;
 }
 
 .about-lead-statement {
-  font-size: clamp(1.15rem, 1.04rem + 0.42vw, 1.38rem);
+  font-size: clamp(1.12rem, 1.02rem + 0.38vw, 1.34rem);
   font-weight: 500;
   line-height: 1.62;
   color: var(--text-primary);
@@ -24,10 +77,11 @@
 }
 
 .about-supporting-copy {
-  font-size: 1rem;
+  font-size: 0.98rem;
   line-height: 1.72;
   color: var(--text-secondary);
-  max-width: 40rem;
+  padding-inline-start: 1.15rem;
+  max-width: 38rem;
 }
 
 /* Tasteful brand-tinted keyword highlights (readable on #12123E) */
@@ -55,94 +109,70 @@
   color: #79d2f5;
 }
 
-/* Clean Horizontal Technical Interests Specification Strip */
-.about-spec-strip {
-  display: grid;
-  grid-template-columns: 1fr;
-  border-block: 1px solid var(--border-subtle);
-}
-
-@media (min-width: 640px) {
-  .about-spec-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .spec-strip-item + .spec-strip-item {
-    border-inline-start: 1px solid var(--border-subtle);
-    padding-inline-start: 1.25rem;
-  }
-}
-
-.spec-strip-item {
+/* Interactive Code Profile Panel */
+.ts-panel {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding-block: 1.15rem;
-  padding-inline-end: 1rem;
-  transition: background-color var(--duration-fast) var(--ease-out);
-}
-
-.spec-strip-item:hover .spec-strip-icon {
-  color: var(--accent-purple);
-}
-
-@media (max-width: 639px) {
-  .spec-strip-item + .spec-strip-item {
-    border-top: 1px solid var(--border-subtle);
-  }
-}
-
-.spec-strip-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-block-end: 0.2rem;
-}
-
-.spec-strip-index {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: var(--accent-purple);
-}
-
-.spec-strip-icon {
-  color: var(--accent-lavender);
-  transition: color var(--duration-fast) var(--ease-out);
-}
-
-.spec-strip-label {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-}
-
-.spec-strip-value {
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-/* Interactive TypeScript-Inspired Profile Panel */
-.ts-panel {
   border-radius: var(--radius-md);
   background-color: var(--bg-primary);
-  border: 1px solid rgba(156, 151, 241, 0.34);
+  border: 1px solid rgba(156, 151, 241, 0.32);
   box-shadow:
     inset 0 1px 0 rgba(153, 153, 251, 0.2),
-    0 12px 30px -18px rgba(170, 107, 228, 0.34);
+    0 14px 34px -20px rgba(170, 107, 228, 0.36);
   overflow: hidden;
+}
+
+.ts-panel::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 10%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(170, 107, 228, 0.85) 35%,
+    rgba(156, 151, 241, 0.85) 65%,
+    transparent
+  );
+  pointer-events: none;
+  z-index: 2;
 }
 
 .ts-panel-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem;
-  padding-inline: 0.85rem 1rem;
+  padding-inline: 0.85rem 0.75rem;
   border-bottom: 1px solid var(--border-subtle);
-  background-color: rgba(18, 18, 62, 0.65);
+  background-color: rgba(18, 18, 62, 0.68);
+}
+
+.ts-panel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  flex-shrink: 0;
+}
+
+.ts-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  opacity: 0.78;
+}
+
+.ts-dot--red {
+  background-color: #f87171;
+}
+
+.ts-dot--amber {
+  background-color: #fbbf24;
+}
+
+.ts-dot--green {
+  background-color: #4ade80;
 }
 
 .ts-panel-tabs {
@@ -161,11 +191,11 @@
   display: inline-flex;
   align-items: center;
   min-height: 40px;
-  padding: 0 0.8rem;
+  padding: 0 0.78rem;
   background: transparent;
   border: 0;
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.72rem;
   color: var(--text-secondary);
   white-space: nowrap;
   cursor: pointer;
@@ -186,33 +216,26 @@
   background: linear-gradient(90deg, var(--accent-purple), var(--accent-lavender));
 }
 
-.ts-panel-lang {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  font-weight: 800;
-  padding: 0.14rem 0.34rem;
-  border-radius: 3px;
-  background-color: var(--accent-purple);
-  color: var(--accent-ink);
-  flex-shrink: 0;
-}
-
 .ts-code-body {
-  padding: 1.05rem 1.2rem;
-  min-height: 8.6rem;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  padding: 1.15rem 1.2rem;
+  min-height: 10.6rem;
   overflow-x: auto;
 }
 
 .ts-code-pre {
   margin: 0;
+  width: 100%;
   font-family: var(--font-mono);
-  font-size: clamp(0.76rem, 0.72rem + 0.18vw, 0.85rem);
-  line-height: 1.68;
+  font-size: clamp(0.74rem, 0.7rem + 0.16vw, 0.83rem);
+  line-height: 1.72;
 }
 
 .ts-code-line {
   display: grid;
-  grid-template-columns: 1.45rem minmax(0, 1fr);
+  grid-template-columns: 1.4rem minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -243,8 +266,84 @@
   color: var(--text-secondary);
 }
 
+/* Aligned Three-Column Focus Strip */
+.about-spec-strip {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(156, 151, 241, 0.22);
+  background-color: rgba(0, 0, 33, 0.36);
+  overflow: hidden;
+}
+
+@media (min-width: 720px) {
+  .about-spec-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .spec-strip-item + .spec-strip-item {
+    border-inline-start: 1px solid rgba(156, 151, 241, 0.18);
+  }
+}
+
+.spec-strip-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 1.15rem 1.25rem;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.spec-strip-item:hover {
+  background-color: rgba(170, 107, 228, 0.06);
+}
+
+.spec-strip-item:hover .spec-strip-icon {
+  color: var(--accent-purple);
+}
+
+@media (max-width: 719px) {
+  .spec-strip-item + .spec-strip-item {
+    border-top: 1px solid rgba(156, 151, 241, 0.18);
+  }
+}
+
+.spec-strip-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-block-end: 0.2rem;
+}
+
+.spec-strip-index {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent-purple);
+}
+
+.spec-strip-icon {
+  color: var(--accent-lavender);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.spec-strip-label {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.spec-strip-value {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
 @media (forced-colors: active) {
-  .ts-panel {
+  .ts-panel,
+  .about-spec-strip {
     border: 1px solid CanvasText;
     box-shadow: none;
   }
