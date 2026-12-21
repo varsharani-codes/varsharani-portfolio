@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FileText, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, PROFILE } from '../data/portfolioData';
 import './Navbar.css';
 
@@ -145,10 +145,10 @@ export default function Navbar({ activeSection }) {
         <a
           href="#home"
           className="brand-logo"
-          aria-label={`${PROFILE.name} — Back to top`}
+          aria-label="Varsharani Shivaji Patil — Back to top"
         >
           <span className="brand-accent-dot" aria-hidden="true" />
-          <span className="brand-name">{PROFILE.name}</span>
+          <span className="brand-name">Varsharani Shivaji Patil</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Primary navigation">
@@ -168,11 +168,6 @@ export default function Navbar({ activeSection }) {
               );
             })}
           </ul>
-
-          <a href="#resume" className="btn btn-secondary btn-sm">
-            <FileText size={14} aria-hidden="true" />
-            <span>Resume</span>
-          </a>
         </nav>
 
         <button
@@ -202,8 +197,8 @@ export default function Navbar({ activeSection }) {
             <div className="nav-drawer-header">
               <span className="brand-logo" aria-hidden="true">
                 <span className="brand-accent-dot" />
-                <span style={{ fontWeight: 700, fontSize: '0.95rem' }}>
-                  {PROFILE.name}
+                <span style={{ fontWeight: 700, fontSize: '0.9rem' }}>
+                  Varsharani Shivaji Patil
                 </span>
               </span>
               <button
@@ -241,17 +236,6 @@ export default function Navbar({ activeSection }) {
             </ul>
 
             <div className="nav-drawer-footer">
-              <a
-                href="#resume"
-                className="btn btn-primary"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleDrawerLinkClick('resume');
-                }}
-              >
-                <FileText size={15} aria-hidden="true" />
-                <span>Resume</span>
-              </a>
               <p className="drawer-college-caption">{PROFILE.college}</p>
             </div>
           </div>

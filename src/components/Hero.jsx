@@ -12,6 +12,7 @@ import { SiGithub, SiLeetcode } from 'react-icons/si';
 import { FaLinkedin } from 'react-icons/fa6';
 import { MdEmail } from 'react-icons/md';
 import { PROFILE } from '../data/portfolioData';
+import { useResumeAvailable } from '../hooks/useResumeAvailable';
 import './Hero.css';
 
 const EASE = [0.22, 1, 0.36, 1];
@@ -157,6 +158,8 @@ export default function Hero() {
   const [roleIndex, setRoleIndex] = useState(0);
   const [charCount, setCharCount] = useState(ROLES[0].length);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [showResumeNote, setShowResumeNote] = useState(false);
+  const hasResumePdf = useResumeAvailable();
 
   const currentRole = ROLES[roleIndex];
   const typedText = prefersReduced ? ROLES[0] : currentRole.slice(0, charCount);
@@ -299,16 +302,38 @@ export default function Hero() {
                 <ArrowRight size={16} aria-hidden="true" />
               </motion.a>
 
-              <motion.a
-                href="#resume"
-                className="btn btn-secondary hero-cta-secondary"
-                whileHover={prefersReduced ? undefined : { y: -2 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-              >
-                <FileText size={16} aria-hidden="true" />
-                <span>Resume</span>
-              </motion.a>
+              {hasResumePdf ? (
+                <motion.a
+                  href={PROFILE.resumePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary hero-cta-secondary"
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                >
+                  <FileText size={16} aria-hidden="true" />
+                  <span>Resume</span>
+                </motion.a>
+              ) : (
+                <motion.button
+                  type="button"
+                  className="btn btn-secondary hero-cta-secondary"
+                  aria-expanded={showResumeNote}
+                  onClick={() => setShowResumeNote((prev) => !prev)}
+                  whileHover={prefersReduced ? undefined : { y: -2 }}
+                  whileTap={prefersReduced ? undefined : { scale: 0.98 }}
+                >
+                  <FileText size={16} aria-hidden="true" />
+                  <span>Resume</span>
+                </motion.button>
+              )}
             </motion.div>
+
+            {showResumeNote && !hasResumePdf && (
+              <p className="hero-resume-note" role="status">
+                Updated resume PDF is coming soon.
+              </p>
+            )}
 
             {/* Social Links — Direct GitHub, LinkedIn, LeetCode & Email */}
             <motion.nav

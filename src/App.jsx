@@ -10,7 +10,6 @@ import Projects from './components/Projects';
 import Education from './components/Education';
 import Coursework from './components/Coursework';
 import Achievements from './components/Achievements';
-import ResumeBand from './components/ResumeBand';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
@@ -40,7 +39,6 @@ export default function App() {
         <Education />
         <Coursework />
         <Achievements />
-        <ResumeBand />
         <Contact />
       </main>
 
